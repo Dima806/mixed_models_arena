@@ -1,8 +1,8 @@
 """The arena harness: run every pooling strategy and score it against the truth.
 
 Shared by the tests and the notebooks so the comparison is defined in exactly one
-place. Works on the baseline (no-promo) visits, where a store's mean estimates its
-true baseline ``alpha``.
+place. Works on the core (promotion-free) visits, where a store's mean estimates
+its true baseline ``alpha`` and its row count is the sample size behind that mean.
 """
 
 from __future__ import annotations
@@ -33,14 +33,14 @@ class ArenaResult:
 
 
 def run_arena(dataset: Dataset, value: str = "sales") -> ArenaResult:
-    """Fit complete / no / partial pooling on the baseline visits and score them."""
-    baseline = dataset.baseline()
+    """Fit complete / no / partial pooling on the core visits and score them."""
+    core = dataset.visits
     truth = dataset.truth.set_index("store")["alpha"]
     sizes = dataset.truth.set_index("store")["n"]
 
-    complete = complete_pooling(baseline, value=value)
-    raw = no_pooling(baseline, value=value)
-    partial = fit_partial_pooling(baseline, value=value)
+    complete = complete_pooling(core, value=value)
+    raw = no_pooling(core, value=value)
+    partial = fit_partial_pooling(core, value=value)
 
     estimates = pd.DataFrame(
         {

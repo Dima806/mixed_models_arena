@@ -30,7 +30,7 @@ PALETTE = {
 def _load():
     settings = load_settings()
     dataset = build_dataset(settings)
-    baseline = dataset.baseline()
+    baseline = dataset.visits
     fit = fit_partial_pooling(baseline)
     raw = no_pooling(baseline)
     truth = dataset.truth.set_index("store")["alpha"]
@@ -41,7 +41,7 @@ def _load():
 @st.cache_data(show_spinner=True)
 def _slope_fit():
     dataset, *_ = _load()
-    fit = fit_random_slope(dataset.visits)
+    fit = fit_random_slope(dataset.promo_visits)
     return fit.mean_slope, fit.omega2, fit.sigma2
 
 

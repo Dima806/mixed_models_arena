@@ -11,26 +11,26 @@ from src.synthetic.generate import Dataset
 
 
 def test_new_store_prediction_beats_no_pooling(dataset: Dataset) -> None:
-    fit = fit_partial_pooling(dataset.baseline())
+    fit = fit_partial_pooling(dataset.visits)
     new = dataset.new_stores()
     truth = new.truth.set_index("store")["alpha"]
 
-    pooled = predict_new_stores(fit, new.baseline())["estimate"]
-    naive = naive_new_stores(new.baseline())
+    pooled = predict_new_stores(fit, new.visits)["estimate"]
+    naive = naive_new_stores(new.visits)
 
     # shrinking tiny-sample new stores toward the chain mean lowers error (James-Stein)
     assert mse(pooled, truth) < mse(naive, truth)
 
 
 def test_no_data_falls_back_to_global(dataset: Dataset) -> None:
-    fit = fit_partial_pooling(dataset.baseline())
+    fit = fit_partial_pooling(dataset.visits)
     estimate, se = fit.predict_new(None)
     assert estimate == fit.grand_mean
     assert np.isclose(se, np.sqrt(fit.tau2))
 
 
 def test_more_data_moves_toward_the_store(dataset: Dataset) -> None:
-    fit = fit_partial_pooling(dataset.baseline())
+    fit = fit_partial_pooling(dataset.visits)
     # a genuinely high store: more observations => estimate climbs away from the mean
     high = [fit.grand_mean + 40.0]
     est_one, se_one = fit.predict_new(high)

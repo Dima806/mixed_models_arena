@@ -40,9 +40,9 @@ class Settings(BaseSettings):
     noise_sd: float = 24.0
 
     # per-store sample sizes (log-normal, clipped) -> heavy imbalance
-    size_log_mean: float = 3.912
+    size_log_mean: float = 3.0
     size_log_sd: float = 1.15
-    size_min: int = 10
+    size_min: int = 3
     size_max: int = 3000
 
     # brand-new stores held out for the new-group payoff

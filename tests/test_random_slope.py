@@ -11,7 +11,7 @@ from src.synthetic.generate import Dataset
 
 
 def test_random_slopes_recovered(dataset: Dataset, settings) -> None:
-    fit = fit_random_slope(dataset.visits)
+    fit = fit_random_slope(dataset.promo_visits)
     truth = dataset.truth.set_index("store")["slope"]
 
     # the average lift is recovered
@@ -25,10 +25,10 @@ def test_random_slopes_recovered(dataset: Dataset, settings) -> None:
 
 def test_pooled_slopes_beat_per_store_ols(dataset: Dataset) -> None:
     truth = dataset.truth.set_index("store")["slope"]
-    fit = fit_random_slope(dataset.visits)
+    fit = fit_random_slope(dataset.promo_visits)
     pooled = fit.estimates["slope"]
 
-    ols = no_pooling_slopes(dataset.visits)
+    ols = no_pooling_slopes(dataset.promo_visits)
     ols = ols.fillna(ols.mean())  # stores with too little promo variation fall back to the mean
 
     assert mse(pooled, truth) < mse(ols, truth)

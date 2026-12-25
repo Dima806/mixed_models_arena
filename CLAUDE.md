@@ -28,7 +28,7 @@ With grouped data you have three choices, and the two instinctive ones are traps
 1. **Everything synthetic, open-source, CPU-only.** No external data (the one exception: the optional, freely redistributable Efron–Morris baseball example). **No API calls, no keys, no GPU, no network at runtime.**
 2. **The truth is planted and everything is scored against it.** When you add a model or estimator, add an assertion that it recovers the planted quantity (effects, variance components, slopes, rankings) within tolerance. Demonstrations that "look right" are not enough where the PRD says *asserted*.
 3. **Partial pooling is the showpiece, built from scratch** in `src/pooling/partial.py` — do not replace the hand-built empirical-Bayes estimator with a library call. The library (`statsmodels` MixedLM) exists to *validate* the from-scratch version, not to stand in for it.
-4. **Everything is seeded and fast.** Each notebook must run in **< 4 minutes** on 2 cores. Keep the synthetic chain to a few hundred stores / tens of thousands of rows.
+4. **Everything is seeded and fast.** Each notebook must run in **< 4 minutes** on 2 cores. Keep the synthetic chain to a few hundred stores and a few thousand rows per experiment (currently 200 stores, ~7k core visits, median ~17 per store).
 5. **Keep the build-up order intact** (notebooks 01→06, see §9). The payoff depends on the reader meeting the two bad options *before* the fix.
 6. **Don't over-shrink the message.** Shrinkage is set by the *estimated* between-group variance; genuinely different, well-measured groups keep their distinctiveness. The ICC is the signal for how much pooling the data supports.
 
@@ -55,7 +55,8 @@ src/
   synthetic/
     hierarchy.py         # PLANTED: chain mean + region effects + store intercepts ~ N(0, τ²)
                          #          + store promo slopes ~ N(·, ω²) + within-store noise σ²
-    generate.py          # Dataset + build_dataset()/new_stores()/baseline(); writes data/ via `main()`
+    generate.py          # Dataset: visits (promo-free core) + promo_visits (slope experiment);
+                         #          build_dataset()/new_stores(); writes data/ via `main()`
   pooling/
     complete.py          # one global model (ignores store labels)
     no_pooling.py        # per-store raw mean (no_pooling) + per-store OLS slope (no_pooling_slopes)
@@ -85,7 +86,7 @@ outputs/data/            # every number each notebook shows, saved as JSON (comm
 
 **Dependency direction:** `synthetic → pooling / models → evaluation → visualisation`. Notebooks and the app consume `src/`; `src/` never imports from notebooks or the app. Keep plotting in `visualisation.py` / the notebooks, not inside estimators.
 
-**The baseline convention (important):** each visit has a `promo` flag. Intercept work (NB 01–03, the raw-average/shrinkage/ICC story) uses the **no-promo subset** — `dataset.baseline()` — where a store's mean `sales` estimates its planted `alpha`. The full `dataset.visits` (promo + non-promo) is used only for the random-slope story (NB 04). So the all-visits mean (~107) ≠ the baseline mean (~99): the ranking/shrinkage reference is the **baseline** mean. `dataset.new_stores()` is a separate held-out population (seed + 1) for NB 05.
+**The two experiments (important):** the store-performance story (NB 01–03, 05–06, and the arena harness) runs on `dataset.visits`, the **promotion-free core KPI** where `sales = alpha + noise`, so a store's mean `sales` estimates its planted `alpha` and its **row count is exactly the sample size behind that mean** (no subsetting — this keeps the shrinkage weight shown in a figure equal to the weight the fit actually uses). The separate `dataset.promo_visits` (`sales = alpha + slope*promo + noise`) is used only for the random-slope story (NB 04); each store has the same number of rows in both. `dataset.new_stores()` is a separate held-out population (seed + 1) for NB 05. There is no `baseline()` method and no promo/no-promo split any more.
 
 > Note: `src` is used as a top-level importable package (`python -m src.synthetic.generate`, `import src...`), **not** an installed distribution — see `[tool.uv] package = false` in `pyproject.toml`. Notebooks run from `notebooks/` (nbconvert sets cwd there), so they must put the repo root on `sys.path` before `import src`.
 

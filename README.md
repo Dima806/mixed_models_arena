@@ -21,7 +21,7 @@ here from scratch in free, open-source Python that runs on **2 CPUs with no GPU*
 ## The result, in one picture
 
 Rank 200 stores by their raw average KPI and the leaderboard fills with tiny stores — **14 of the top
-20 are smaller than the median store** (median size of the top 20 is just `n=20`, versus `n=41`
+20 are smaller than the median store** (median size of the top 20 is just `n=7`, versus `n=17`
 chain-wide). Partial pooling pulls those flukes back toward the chain mean and leaves the flagships
 alone:
 
@@ -36,12 +36,12 @@ exactly where the stakes are highest, the smallest stores:
 
 | Claim | Result |
 |---|---|
-| Recover true store KPI (MSE vs truth) | complete **174.3** · no-pooling **55.4** · **partial 35.3** |
-| Error for the smallest stores (bottom 25%) | partial pooling roughly **halves** the no-pooling error |
-| From-scratch estimator vs `statsmodels` MixedLM | per-store correlation **1.000**, max abs diff **1.07** |
-| Variance components / ICC | τ²≈**150**, σ²≈**587**, **ICC ≈ 0.21** (recovered) |
-| Promotion lift (random slopes) | mean lift **15.08** (planted 15), ω² **64.5** (planted 64); slope MSE **100 → 29** |
-| Brand-new store (6 visits) | hierarchy MSE **98** vs own-average **147** |
+| Recover true store KPI (MSE vs truth) | complete **175** · no-pooling **50** · **partial 35** |
+| Error for the smallest stores (≤20 visits) | partial pooling cuts the no-pooling error by about **a third** (82 → 55) |
+| From-scratch estimator vs `statsmodels` MixedLM | per-store correlation **1.000**, max abs diff **0.88** |
+| Variance components / ICC | τ²≈**150**, σ²≈**582**, **ICC ≈ 0.21** (recovered) |
+| Promotion lift (random slopes) | mean lift **14.9** (planted 15), ω² **57** (planted 64); slope MSE **267 → 42** |
+| Brand-new store (6 visits) | hierarchy MSE **45** vs own-average **67** |
 | Real data (Efron–Morris 1970) | shrinkage beats raw averages by **3.5×** |
 
 ---

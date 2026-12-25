@@ -1,38 +1,38 @@
 {
-  "tau2": 141.56781346124674,
-  "sigma2": 586.4192049935465,
-  "icc": 0.194464749882127,
-  "grand_mean": 100.36800570320794,
-  "mse_complete": 174.3080187677614,
-  "mse_no_pooling": 55.422448341647645,
-  "mse_partial": 35.33238251313148,
-  "weight_smallest_store": 0.32560985981598417,
-  "weight_flagship": 0.9908988464541232,
-  "james_stein_corr": 0.9631849298538376,
+  "tau2": 150.15536571397914,
+  "sigma2": 581.5193926045243,
+  "icc": 0.20522146487471882,
+  "grand_mean": 99.46343147008258,
+  "mse_complete": 174.88950242045138,
+  "mse_no_pooling": 50.22780974659123,
+  "mse_partial": 34.94863953903823,
+  "weight_smallest_store": 0.43650429353673176,
+  "weight_flagship": 0.9898318157996333,
+  "james_stein_corr": 0.9715194358320239,
   "mse_by_size": [
     {
       "store_size": "1-20",
-      "no_pooling": 148.23,
-      "partial": 79.222,
-      "n_stores": 53
+      "no_pooling": 81.651,
+      "partial": 55.078,
+      "n_stores": 109
     },
     {
       "store_size": "21-50",
-      "no_pooling": 39.109,
-      "partial": 32.431,
-      "n_stores": 56
+      "no_pooling": 15.479,
+      "partial": 12.955,
+      "n_stores": 59
     },
     {
       "store_size": "51-150",
-      "no_pooling": 14.243,
-      "partial": 14.525,
-      "n_stores": 65
+      "no_pooling": 8.526,
+      "partial": 8.091,
+      "n_stores": 24
     },
     {
       "store_size": "151+",
-      "no_pooling": 4.325,
-      "partial": 4.132,
-      "n_stores": 26
+      "no_pooling": 3.467,
+      "partial": 3.455,
+      "n_stores": 8
     }
   ]
 }

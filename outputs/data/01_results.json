@@ -1,114 +1,119 @@
 {
-  "n_visits": 17790,
-  "baseline_mean": 98.92618366654065,
-  "all_visits_mean": 106.98261309313015,
-  "size_min": 10,
-  "size_median": 41,
-  "size_max": 938,
+  "n_visits": 7133,
+  "baseline_mean": 98.43769035992737,
+  "size_min": 3,
+  "size_median": 17,
+  "size_max": 377,
   "top_k": 20,
   "small_stores_in_top_k": 14,
-  "median_size_top_k": 20,
-  "spearman_raw_vs_truth": 0.8811520288007201,
-  "mse_complete": 174.3080187677614,
-  "mse_no_pooling": 55.422448341647645,
+  "median_size_top_k": 7,
+  "spearman_raw_vs_truth": 0.8841611040276008,
+  "mse_complete": 174.88950242045138,
+  "mse_no_pooling": 50.22780974659123,
   "raw_leaderboard_top10": [
     {
-      "store": 123,
-      "raw_average": 144.792,
-      "n": 31,
-      "true_KPI": 132.195
-    },
-    {
-      "store": 144,
-      "raw_average": 143.22,
-      "n": 10,
-      "true_KPI": 124.709
-    },
-    {
       "store": 145,
-      "raw_average": 139.372,
-      "n": 60,
+      "raw_average": 141.64,
+      "n": 24,
       "true_KPI": 137.599
     },
     {
-      "store": 162,
-      "raw_average": 135.365,
-      "n": 10,
-      "true_KPI": 116.783
+      "store": 199,
+      "raw_average": 135.268,
+      "n": 6,
+      "true_KPI": 115.145
+    },
+    {
+      "store": 59,
+      "raw_average": 131.245,
+      "n": 21,
+      "true_KPI": 127.916
     },
     {
       "store": 36,
-      "raw_average": 132.973,
-      "n": 20,
+      "raw_average": 128.163,
+      "n": 8,
       "true_KPI": 136.555
     },
     {
-      "store": 124,
-      "raw_average": 128.237,
-      "n": 240,
-      "true_KPI": 126.289
-    },
-    {
-      "store": 192,
-      "raw_average": 126.75,
-      "n": 20,
-      "true_KPI": 106.444
-    },
-    {
-      "store": 80,
-      "raw_average": 125.036,
-      "n": 15,
-      "true_KPI": 116.672
-    },
-    {
       "store": 107,
-      "raw_average": 124.687,
-      "n": 15,
+      "raw_average": 128.134,
+      "n": 6,
       "true_KPI": 111.903
     },
     {
-      "store": 199,
-      "raw_average": 124.55,
-      "n": 15,
-      "true_KPI": 115.145
+      "store": 35,
+      "raw_average": 127.887,
+      "n": 3,
+      "true_KPI": 110.258
+    },
+    {
+      "store": 144,
+      "raw_average": 126.666,
+      "n": 3,
+      "true_KPI": 124.709
+    },
+    {
+      "store": 15,
+      "raw_average": 126.467,
+      "n": 56,
+      "true_KPI": 123.263
+    },
+    {
+      "store": 170,
+      "raw_average": 126.137,
+      "n": 4,
+      "true_KPI": 111.319
+    },
+    {
+      "store": 87,
+      "raw_average": 126.004,
+      "n": 5,
+      "true_KPI": 124.604
     }
   ],
   "false_top_k_stores": [
     {
-      "store": 192,
-      "estimate": 126.75,
-      "truth": 106.444,
-      "n": 20
-    },
-    {
       "store": 107,
-      "estimate": 124.687,
+      "estimate": 128.134,
       "truth": 111.903,
-      "n": 15
+      "n": 6
     },
     {
       "store": 35,
-      "estimate": 122.765,
+      "estimate": 127.887,
       "truth": 110.258,
-      "n": 10
-    },
-    {
-      "store": 77,
-      "estimate": 121.371,
-      "truth": 108.126,
-      "n": 10
+      "n": 3
     },
     {
       "store": 170,
-      "estimate": 120.705,
+      "estimate": 126.137,
       "truth": 111.319,
-      "n": 11
+      "n": 4
     },
     {
-      "store": 72,
-      "estimate": 120.48,
-      "truth": 103.727,
-      "n": 10
+      "store": 193,
+      "estimate": 124.465,
+      "truth": 108.899,
+      "n": 3
+    },
+    {
+      "store": 130,
+      "estimate": 123.942,
+      "truth": 101.558,
+      "n": 3
+    },
+    {
+      "store": 44,
+      "estimate": 123.308,
+      "truth": 102.954,
+      "n": 6
+    },
+    {
+      "store": 64,
+      "estimate": 121.379,
+      "truth": 109.878,
+      "n": 9
     }
   ]
 }

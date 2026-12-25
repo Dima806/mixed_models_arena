@@ -10,7 +10,7 @@ from src.synthetic.generate import Dataset
 
 
 def test_mixedlm_matches_from_scratch(dataset: Dataset) -> None:
-    baseline = dataset.baseline()
+    baseline = dataset.visits
     scratch = fit_partial_pooling(baseline)
     mixed = fit_random_intercept(baseline)
 

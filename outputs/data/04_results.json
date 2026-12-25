@@ -1,10 +1,10 @@
 {
   "mean_lift_planted": 15.0,
-  "mean_lift_recovered": 15.079646635274122,
+  "mean_lift_recovered": 14.895164152672262,
   "omega2_planted": 64.0,
-  "omega2_recovered": 64.47867871570237,
-  "corr_ols_vs_truth": 0.6181163199082144,
-  "corr_pooled_vs_truth": 0.737576661115115,
-  "mse_ols": 100.03829755215877,
-  "mse_pooled": 28.89549639879228
+  "omega2_recovered": 57.11564733409395,
+  "corr_ols_vs_truth": 0.4102264734789729,
+  "corr_pooled_vs_truth": 0.5768671587658091,
+  "mse_ols": 266.74175521859166,
+  "mse_pooled": 42.30292815859122
 }

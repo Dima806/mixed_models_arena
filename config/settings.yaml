@@ -21,9 +21,11 @@ noise_sd: 24.0           # within-store observation noise     (sigma)
 
 # --- sample sizes per store: heavy imbalance (the raw-average trap) ---
 # n_g = round(exp(Normal(size_log_mean, size_log_sd))), clipped to [size_min, size_max]
-size_log_mean: 3.912     # ln(50)
+# A small typical store (median ~17 observations) is what makes the raw-average
+# trap bite: the sampling error of a tiny store rivals the real between-store spread.
+size_log_mean: 3.0       # ln(20)
 size_log_sd: 1.15
-size_min: 10
+size_min: 3
 size_max: 3000
 
 # --- brand-new stores for the new-group payoff (held out of the fit) ---

@@ -26,7 +26,7 @@ def test_sample_sizes_are_heavily_unequal(dataset: Dataset, settings: Settings) 
 
 
 def test_variance_components_recoverable(dataset: Dataset, settings: Settings) -> None:
-    fit = fit_partial_pooling(dataset.baseline())
+    fit = fit_partial_pooling(dataset.visits)
 
     # within-store noise variance recovered from the residuals
     assert abs(fit.sigma2 - settings.noise_var) / settings.noise_var < 0.25

@@ -1,8 +1,18 @@
 """Emit visit-level observations with known truth and unequal sample sizes.
 
-Running this module as a script writes the chain to ``data/`` (CSV + a JSON of
-the planted scalars); notebooks and tests usually call :func:`build_dataset`
-to get the same data in memory, seeded and instant.
+Two experiments are drawn from the same planted stores:
+
+* ``visits`` is the core KPI used for the store-performance story (notebooks
+  01-03, 05-06): one row per visit, ``sales = alpha + noise``, with no
+  promotion involved, so a store's own average estimates its planted ``alpha``
+  and the number of rows a store has is exactly the sample size behind that
+  average.
+* ``promo_visits`` is a separate promotion experiment used only for the random
+  slope story (notebook 04): ``sales = alpha + slope * promo + noise``.
+
+Running this module as a script writes both to ``data/`` (CSV + a JSON of the
+planted scalars); notebooks and tests usually call :func:`build_dataset` to get
+the same data in memory, seeded and instant.
 """
 
 from __future__ import annotations
@@ -18,7 +28,39 @@ from src.synthetic.hierarchy import PlantedTruth, plant_hierarchy
 
 
 def generate_visits(truth: PlantedTruth, rng: np.random.Generator) -> pd.DataFrame:
-    """Emit one row per visit: ``store, region, promo, sales``."""
+    """Core KPI, promotion-free: one row per visit, ``store, region, sales``.
+
+    ``sales = alpha + noise``, so a store's mean sales estimates its planted
+    baseline ``alpha`` and the row count is the sample size behind that mean.
+    """
+    settings = truth.settings
+    store_ids = truth.stores["store"].to_numpy()
+    regions = truth.stores["region"].to_numpy()
+    alphas = truth.stores["alpha"].to_numpy()
+    sizes = truth.stores["n"].to_numpy()
+
+    frames: list[pd.DataFrame] = []
+    for i in range(len(store_ids)):
+        n = int(sizes[i])
+        sales = alphas[i] + rng.normal(0.0, settings.noise_sd, n)
+        frames.append(
+            pd.DataFrame(
+                {
+                    "store": np.full(n, store_ids[i], dtype=int),
+                    "region": np.full(n, regions[i], dtype=int),
+                    "sales": sales,
+                }
+            )
+        )
+    return pd.concat(frames, ignore_index=True)
+
+
+def generate_promo_visits(truth: PlantedTruth, rng: np.random.Generator) -> pd.DataFrame:
+    """Promotion experiment: ``store, region, promo, sales`` for the slope story.
+
+    ``sales = alpha + slope * promo + noise``; each store gets the same number of
+    visits as in the core KPI, roughly half of them under an active promotion.
+    """
     settings = truth.settings
     store_ids = truth.stores["store"].to_numpy()
     regions = truth.stores["region"].to_numpy()
@@ -46,15 +88,12 @@ def generate_visits(truth: PlantedTruth, rng: np.random.Generator) -> pd.DataFra
 
 @dataclass
 class Dataset:
-    """A generated chain: visit rows, the store-level truth, and the settings."""
+    """A generated chain: core visits, the promo experiment, truth, and settings."""
 
-    visits: pd.DataFrame
+    visits: pd.DataFrame  # store, region, sales (promotion-free core KPI)
+    promo_visits: pd.DataFrame  # store, region, promo, sales (the promotion experiment)
     truth: pd.DataFrame  # store, region, alpha, slope, n
     settings: Settings
-
-    def baseline(self) -> pd.DataFrame:
-        """The no-promotion visits: ``sales`` here estimates each store's ``alpha``."""
-        return self.visits.loc[self.visits["promo"] == 0]
 
     @property
     def grand_mean(self) -> float:
@@ -66,13 +105,14 @@ class Dataset:
 
 
 def build_dataset(settings: Settings | None = None) -> Dataset:
-    """Plant the hierarchy and generate all visits with one seeded RNG."""
+    """Plant the hierarchy and generate both experiments with one seeded RNG."""
     if settings is None:
         settings = load_settings()
     rng = np.random.default_rng(settings.seed)
     truth = plant_hierarchy(settings, rng)
     visits = generate_visits(truth, rng)
-    return Dataset(visits=visits, truth=truth.stores, settings=settings)
+    promo_visits = generate_promo_visits(truth, rng)
+    return Dataset(visits=visits, promo_visits=promo_visits, truth=truth.stores, settings=settings)
 
 
 def build_new_stores(settings: Settings) -> Dataset:
@@ -93,7 +133,8 @@ def build_new_stores(settings: Settings) -> Dataset:
     )
     truth = PlantedTruth(stores=stores, region_effects=region_effects, settings=settings)
     visits = generate_visits(truth, rng)
-    return Dataset(visits=visits, truth=stores, settings=settings)
+    promo_visits = generate_promo_visits(truth, rng)
+    return Dataset(visits=visits, promo_visits=promo_visits, truth=stores, settings=settings)
 
 
 def main() -> None:
@@ -103,6 +144,7 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     dataset.visits.to_csv(DATA_DIR / "visits.csv", index=False)
+    dataset.promo_visits.to_csv(DATA_DIR / "promo_visits.csv", index=False)
     dataset.truth.to_csv(DATA_DIR / "stores_truth.csv", index=False)
 
     meta = {
@@ -110,7 +152,7 @@ def main() -> None:
         "n_regions": settings.n_regions,
         "n_stores": settings.n_stores,
         "n_visits": int(len(dataset.visits)),
-        "n_baseline_visits": int(len(dataset.baseline())),
+        "n_promo_visits": int(len(dataset.promo_visits)),
         "grand_mean": settings.grand_mean,
         "promo_mean_lift": settings.promo_mean_lift,
         "region_sd": settings.region_sd,
@@ -124,11 +166,11 @@ def main() -> None:
     (DATA_DIR / "meta.json").write_text(json.dumps(meta, indent=2))
 
     print(
-        f"Generated {meta['n_visits']:,} visits across {settings.n_stores} stores "
-        f"in {settings.n_regions} regions.\n"
+        f"Generated {meta['n_visits']:,} core visits (+{meta['n_promo_visits']:,} promo) "
+        f"across {settings.n_stores} stores in {settings.n_regions} regions.\n"
         f"  store sizes: min {meta['size_min']}, median {meta['size_median']}, "
         f"max {meta['size_max']}\n"
-        f"  written to {DATA_DIR}/ (visits.csv, stores_truth.csv, meta.json)"
+        f"  written to {DATA_DIR}/ (visits.csv, promo_visits.csv, stores_truth.csv, meta.json)"
     )
 
 
