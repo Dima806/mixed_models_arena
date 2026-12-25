@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.llm/
+.agents/
+agent/
+.claude/skills/
+
+# Generated synthetic chain: reproducible build artifact (`make generate`)
+data/
+# NOTE: outputs/ (figures + JSON) is intentionally tracked — the README embeds figures.

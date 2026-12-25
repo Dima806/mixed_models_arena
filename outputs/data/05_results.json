@@ -1,0 +1,25 @@
+{
+  "rank_comparison": [
+    {
+      "strategy": "raw_average",
+      "spearman": 0.8812,
+      "top_k_hits": 14,
+      "n_false_top_k": 6,
+      "median_size_false": 10.5
+    },
+    {
+      "strategy": "partial_pool",
+      "spearman": 0.8936,
+      "top_k_hits": 15,
+      "n_false_top_k": 5,
+      "median_size_false": 20.0
+    }
+  ],
+  "new_store_count": 20,
+  "new_store_size": 6,
+  "mse_new_hierarchy": 98.48227394417208,
+  "mse_new_own_average": 147.00028190254275,
+  "example_new_store": 200,
+  "example_new_store_truth": 96.95702489423226,
+  "example_new_store_estimate": 98.87127408720146
+}

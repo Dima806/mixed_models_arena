@@ -1,0 +1,31 @@
+# The single source of truth for the planted retail chain.
+# Every notebook, test and the Streamlit app read the arena from here.
+# Override any field from the environment with the MMA_ prefix, e.g. MMA_N_STORES=50.
+
+seed: 42
+
+# --- hierarchy size ---
+n_regions: 5
+n_stores: 200
+
+# --- fixed effects ---
+grand_mean: 100.0        # mu: chain-wide baseline KPI (sales at no-promo)
+promo_mean_lift: 15.0    # mean promotion lift (the average random slope)
+promo_rate: 0.5          # P(a visit happens under an active promotion)
+
+# --- variance components (as standard deviations) ---
+region_sd: 6.0           # between-region SD of the baseline
+store_sd: 11.0           # between-store SD within a region  (tau_store)
+slope_sd: 8.0            # between-store SD of the promo lift (omega)
+noise_sd: 24.0           # within-store observation noise     (sigma)
+
+# --- sample sizes per store: heavy imbalance (the raw-average trap) ---
+# n_g = round(exp(Normal(size_log_mean, size_log_sd))), clipped to [size_min, size_max]
+size_log_mean: 3.912     # ln(50)
+size_log_sd: 1.15
+size_min: 10
+size_max: 3000
+
+# --- brand-new stores for the new-group payoff (held out of the fit) ---
+n_new_stores: 20
+new_store_size: 6

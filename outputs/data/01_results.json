@@ -1,0 +1,114 @@
+{
+  "n_visits": 17790,
+  "baseline_mean": 98.92618366654065,
+  "all_visits_mean": 106.98261309313015,
+  "size_min": 10,
+  "size_median": 41,
+  "size_max": 938,
+  "top_k": 20,
+  "small_stores_in_top_k": 14,
+  "median_size_top_k": 20,
+  "spearman_raw_vs_truth": 0.8811520288007201,
+  "mse_complete": 174.3080187677614,
+  "mse_no_pooling": 55.422448341647645,
+  "raw_leaderboard_top10": [
+    {
+      "store": 123,
+      "raw_average": 144.792,
+      "n": 31,
+      "true_KPI": 132.195
+    },
+    {
+      "store": 144,
+      "raw_average": 143.22,
+      "n": 10,
+      "true_KPI": 124.709
+    },
+    {
+      "store": 145,
+      "raw_average": 139.372,
+      "n": 60,
+      "true_KPI": 137.599
+    },
+    {
+      "store": 162,
+      "raw_average": 135.365,
+      "n": 10,
+      "true_KPI": 116.783
+    },
+    {
+      "store": 36,
+      "raw_average": 132.973,
+      "n": 20,
+      "true_KPI": 136.555
+    },
+    {
+      "store": 124,
+      "raw_average": 128.237,
+      "n": 240,
+      "true_KPI": 126.289
+    },
+    {
+      "store": 192,
+      "raw_average": 126.75,
+      "n": 20,
+      "true_KPI": 106.444
+    },
+    {
+      "store": 80,
+      "raw_average": 125.036,
+      "n": 15,
+      "true_KPI": 116.672
+    },
+    {
+      "store": 107,
+      "raw_average": 124.687,
+      "n": 15,
+      "true_KPI": 111.903
+    },
+    {
+      "store": 199,
+      "raw_average": 124.55,
+      "n": 15,
+      "true_KPI": 115.145
+    }
+  ],
+  "false_top_k_stores": [
+    {
+      "store": 192,
+      "estimate": 126.75,
+      "truth": 106.444,
+      "n": 20
+    },
+    {
+      "store": 107,
+      "estimate": 124.687,
+      "truth": 111.903,
+      "n": 15
+    },
+    {
+      "store": 35,
+      "estimate": 122.765,
+      "truth": 110.258,
+      "n": 10
+    },
+    {
+      "store": 77,
+      "estimate": 121.371,
+      "truth": 108.126,
+      "n": 10
+    },
+    {
+      "store": 170,
+      "estimate": 120.705,
+      "truth": 111.319,
+      "n": 11
+    },
+    {
+      "store": 72,
+      "estimate": 120.48,
+      "truth": 103.727,
+      "n": 10
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "tau2": 141.56781346124674,
+  "sigma2": 586.4192049935465,
+  "icc": 0.194464749882127,
+  "grand_mean": 100.36800570320794,
+  "mse_complete": 174.3080187677614,
+  "mse_no_pooling": 55.422448341647645,
+  "mse_partial": 35.33238251313148,
+  "weight_smallest_store": 0.32560985981598417,
+  "weight_flagship": 0.9908988464541232,
+  "james_stein_corr": 0.9631849298538376,
+  "mse_by_size": [
+    {
+      "store_size": "1-20",
+      "no_pooling": 148.23,
+      "partial": 79.222,
+      "n_stores": 53
+    },
+    {
+      "store_size": "21-50",
+      "no_pooling": 39.109,
+      "partial": 32.431,
+      "n_stores": 56
+    },
+    {
+      "store_size": "51-150",
+      "no_pooling": 14.243,
+      "partial": 14.525,
+      "n_stores": 65
+    },
+    {
+      "store_size": "151+",
+      "no_pooling": 4.325,
+      "partial": 4.132,
+      "n_stores": 26
+    }
+  ]
+}

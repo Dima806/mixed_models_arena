@@ -1,0 +1,12 @@
+{
+  "chain_icc": 0.194464749882127,
+  "chain_tau2": 141.56781346124674,
+  "chain_sigma2": 586.4192049935465,
+  "decision_guide": {
+    "few_groups": "pool or Bayesian with weak priors",
+    "many_unequal_groups": "partial pooling",
+    "icc_near_0": "complete pooling fine",
+    "icc_near_1_all_large": "no pooling fine",
+    "new_or_tiny_group": "global + shrinkage"
+  }
+}
